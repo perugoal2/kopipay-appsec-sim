@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ m.name }}</h1>
+<p>Your storefront: <a href="/store/{{ m.id }}">/store/{{ m.id }}</a></p>
+
+<h2>Products</h2>
+<table>
+  <tr><th>Name</th><th>Price</th></tr>
+  {% for p in products %}<tr><td>{{ p.name }}</td><td>S${{ '%.2f' % (p.price_cents/100) }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="/products">
+  <input name="name" placeholder="name"> <input name="price_cents" placeholder="price (cents)"><br>
+  <textarea name="description" placeholder="Description (HTML allowed for formatting)" cols="60"></textarea><br>
+  <button>Add product</button>
+</form>
+
+<h2>Invoices</h2>
+<ul>{% for i in invoices %}<li><a href="/invoices/{{ i.id }}">#{{ i.id }}</a> {{ i.customer_name }} - S${{ '%.2f' % (i.amount_cents/100) }} (<a href="/receipt/{{ i.id }}">receipt</a>)</li>{% endfor %}</ul>
+{% endblock %}

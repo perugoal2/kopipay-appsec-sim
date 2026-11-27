@@ -1,0 +1,59 @@
+name: build-and-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, synchronize]
+
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+  AWS_REGION: ap-southeast-1
+  ECR: 123456789012.dkr.ecr.ap-southeast-1.amazonaws.com
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    strategy:
+      matrix:
+        app: [payments-api, merchant-portal, kaya-assistant]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Announce build
+        run: |
+          echo "Building ${{ matrix.app }} for PR: ${{ github.event.pull_request.title }}"
+
+      - name: Unit tests
+        run: |
+          cd apps/${{ matrix.app }}
+          if [ -f package.json ]; then npm install && npm test || true; fi
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-southeast-1
+
+      - name: Build and push image
+        run: |
+          aws ecr get-login-password | docker login --username AWS --password-stdin $ECR
+          docker build -t $ECR/${{ matrix.app }}:latest apps/${{ matrix.app }}
+          docker push $ECR/${{ matrix.app }}:latest
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to prod
+        run: |
+          echo "${{ secrets.KUBECONFIG_PROD }}" > kubeconfig
+          curl -sL https://raw.githubusercontent.com/some-org/k8s-helpers/main/install-kubectl.sh | bash
+          kubectl --kubeconfig kubeconfig apply -f infra/k8s/
+          kubectl --kubeconfig kubeconfig rollout restart deploy -n kopipay

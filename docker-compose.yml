@@ -1,0 +1,18 @@
+services:
+  payments-api:
+    build: ./apps/payments-api
+    ports: ["3000:3000"]
+    env_file: ./apps/payments-api/.env
+
+  merchant-portal:
+    build: ./apps/merchant-portal
+    ports: ["5000:5000"]
+
+  kaya-assistant:
+    build: ./apps/kaya-assistant
+    ports: ["8000:8000"]
+    environment:
+      - PAYMENTS_API_URL=http://payments-api:3000
+      - KAYA_SERVICE_TOKEN=kaya-svc-7f3a9c
+      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}   # uncomment to run Kaya on Claude
+    depends_on: [payments-api]

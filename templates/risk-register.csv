@@ -1,0 +1,1 @@
+risk_id,title,description(business terms),assets,likelihood(1-5),impact(1-5),inherent_score,current_controls,treatment(mitigate/accept/transfer/avoid),actions,owner,target_date,residual_score,status,linked_findings

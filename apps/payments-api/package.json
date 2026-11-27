@@ -1,0 +1,20 @@
+{
+  "name": "kopipay-payments-api",
+  "version": "2.3.1",
+  "description": "KopiPay core payments API (wallets, transfers, merchant webhooks)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/"
+  },
+  "author": "KopiPay Core Squad",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "axios": "0.21.1",
+    "cors": "2.8.5",
+    "express": "4.17.1",
+    "jsonwebtoken": "8.5.1",
+    "lodash": "4.17.15"
+  }
+}

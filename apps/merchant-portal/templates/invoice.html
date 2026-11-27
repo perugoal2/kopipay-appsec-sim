@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Invoice #{{ inv.id }}</h1>
+<p>Customer: {{ inv.customer_name }} ({{ inv.customer_email }}, {{ inv.customer_phone }})</p>
+<p>Items: {{ inv.items }}</p>
+<p>Total: S${{ '%.2f' % (inv.amount_cents/100) }}</p>
+{% endblock %}

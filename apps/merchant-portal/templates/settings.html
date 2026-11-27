@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Settings - {{ m.name }}</h1>
+
+<h2>Receipt footer</h2>
+<p><small>Tip: you can use {{ '{{ m.name }}' }} to insert your shop name.</small></p>
+<form method="post" action="/settings/receipt">
+  <textarea name="footer" cols="60">{{ m.receipt_footer }}</textarea><br><button>Save</button>
+</form>
+
+<h2>Logo</h2>
+{% if m.logo %}<img src="{{ m.logo }}" height="48">{% endif %}
+<form method="post" action="/settings/logo" enctype="multipart/form-data">
+  <input type="file" name="logo"> <button>Upload</button>
+</form>
+
+<h2>Backup / restore</h2>
+<p><a href="/settings/export">Download backup code</a></p>
+<form method="post" action="/settings/import">
+  <textarea name="backup" cols="60" placeholder="paste backup code"></textarea><br><button>Restore</button>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><title>{{ m.name }} on KopiPay</title></head>
+<body style="font-family:sans-serif;max-width:600px;margin:2rem auto">
+  {% if m.logo %}<img src="{{ m.logo }}" height="64">{% endif %}
+  <h1>{{ m.name }}</h1>
+  {% for p in products %}
+    <div style="border-bottom:1px solid #eee;padding:8px 0">
+      <h3>{{ p.name }} - S${{ '%.2f' % (p.price_cents/100) }}</h3>
+      <div>{{ p.description | safe }}</div>
+      <button>Pay with KopiPay</button>
+    </div>
+  {% endfor %}
+</body></html>

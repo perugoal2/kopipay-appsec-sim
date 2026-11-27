@@ -1,0 +1,6 @@
+node_modules/
+*.db
+apps/kaya-assistant/logs/
+__pycache__/
+.venv/
+apps/merchant-portal/static/uploads/
